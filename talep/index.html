@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ev Arayış Formu</title>
+<meta name="description" content="Aradığınız evi 1-2 dakikada tarif edin; size yalnızca kriterlerinize uyan daireler gelsin.">
+<meta property="og:title" content="Ev Arayış Formu">
+<meta property="og:description" content="Aradığınız evi 1-2 dakikada tarif edin; size yalnızca kriterlerinize uyan daireler gelsin.">
+<meta property="og:type" content="website">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#7a1f2b">
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;overflow-x:clip}
+body{font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f6f2f2;color:#222;overflow-wrap:break-word;touch-action:manipulation;padding-bottom:110px}
+header{background:#7a1f2b;color:#fff;padding:20px 16px 18px}
+header h1{margin:0;font-size:24px}
+header p{margin:6px 0 0;opacity:.92;font-size:15px}
+main{max-width:620px;margin:0 auto;padding:6px 12px}
+.blok{background:#fff;border-radius:14px;padding:14px 14px 12px;margin:12px 0;box-shadow:0 1px 4px rgba(0,0,0,.07)}
+.blok h2{margin:0 0 2px;font-size:17px;color:#5b1a24}
+.blok h2 .n{display:inline-block;min-width:24px;height:24px;line-height:24px;border-radius:12px;background:#7a1f2b;color:#fff;font-size:13px;text-align:center;margin-right:6px}
+.blok .y{font-size:13px;color:#777;margin:0 0 8px}
+.blok h3{margin:12px 0 6px;font-size:14px;color:#555}
+.cips{display:flex;flex-wrap:wrap;gap:8px}
+.cips button{border:1.5px solid #d9c9cb;background:#fff;color:#333;border-radius:999px;padding:9px 13px;font-size:15px;cursor:pointer;font-family:inherit}
+.cips button.on{background:#7a1f2b;border-color:#7a1f2b;color:#fff}
+.cips button.on::before{content:"✓ "}
+.alt{margin:8px 0 0 10px;padding:8px 10px;border-left:3px solid #e6dcdd;background:#fbf7f7;border-radius:0 10px 10px 0}
+.alt[hidden]{display:none}
+.alt .e{font-size:13px;color:#666;margin-bottom:6px}
+.alt .cips button{padding:7px 11px;font-size:14px}
+input[type=text],input[type=number],textarea{width:100%;border:1.5px solid #d9c9cb;border-radius:10px;padding:10px 12px;font:16px system-ui,sans-serif;margin-top:8px;background:#fff}
+textarea{min-height:90px;resize:vertical}
+.bolgegrup{font-size:13px;font-weight:700;color:#7a1f2b;margin:10px 0 6px}
+.alt-bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #e6dcdd;padding:10px 12px calc(10px + env(safe-area-inset-bottom));z-index:10}
+.alt-bar .ic{max-width:620px;margin:0 auto}
+.gonder{display:block;width:100%;border:0;border-radius:14px;background:#25d366;color:#fff;font-size:18px;font-weight:800;padding:15px;cursor:pointer;font-family:inherit}
+.durum{font-size:13px;color:#666;text-align:center;margin-top:6px}
+.uyari{color:#b45309}
+.gizli{font-size:13px;color:#666;text-align:center;margin:14px 8px 4px}
+.onizle{white-space:pre-wrap;font-size:14px;background:#fbf7f7;border:1px dashed #d9c9cb;border-radius:10px;padding:10px;margin-top:8px}
+details summary{cursor:pointer;color:#7a1f2b;font-weight:600;font-size:14px}
+</style>
+</head>
+<body>
+<header>
+  <h1>🏡 Ev Arayış Formu</h1>
+  <p>Aradığınız evi seçeneklere dokunarak tarif edin. 1-2 dakika sürer; size yalnızca kriterlerinize uyan daireleri gönderirim.</p>
+</header>
+<main>
+
+<section class="blok">
+  <h2><span class="n">1</span>Oda sayısı</h2>
+  <p class="y">Birden çok seçebilirsiniz.</p>
+  <div class="cips" data-k="oda" data-cok="1"></div>
+  <div class="alt" id="mutfak" hidden>
+    <div class="e">Mutfak nasıl olsun?</div>
+    <div id="mutfakSec"></div>
+  </div>
+</section>
+
+<section class="blok">
+  <h2><span class="n">2</span>Ev tipi</h2>
+  <p class="y">Dubleks ya da bahçe katı ister misiniz? Birden çok seçebilirsiniz.</p>
+  <div class="cips" data-k="tip" data-cok="1"></div>
+</section>
+
+<section class="blok">
+  <h2><span class="n">3</span>Hangi bölgelerde arıyorsunuz?</h2>
+  <p class="y">Birden çok seçebilirsiniz.</p>
+  <div id="bolgeler"></div>
+  <input type="text" id="bolgeDiger" placeholder="Listede yoksa bölge / semt yazın" autocomplete="off">
+</section>
+
+<section class="blok">
+  <h2><span class="n">4</span>Bütçeniz</h2>
+  <div class="cips" data-k="butce"></div>
+</section>
+
+<section class="blok">
+  <h2><span class="n">5</span>Ödeme</h2>
+  <p class="y">Nasıl ödemeyi düşünüyorsunuz? Birden çok seçebilirsiniz.</p>
+  <div class="cips" data-k="odeme" data-cok="1"></div>
+  <h3>Ev krediye uygun olmalı mı?</h3>
+  <div class="cips" data-k="kredi"></div>
+</section>
+
+<section class="blok">
+  <h2><span class="n">6</span>Ev ne durumda olsun?</h2>
+  <p class="y">Birden çok seçebilirsiniz.</p>
+  <div class="cips" data-k="durum" data-cok="1"></div>
+  <div class="alt" id="ay" hidden>
+    <div class="e">En geç ne zaman bitmiş olsun?</div>
+    <div class="cips" data-k="ay"></div>
+  </div>
+  <h3>Ne zaman almayı düşünüyorsunuz?</h3>
+  <div class="cips" data-k="zaman"></div>
+</section>
+
+<section class="blok">
+  <h2><span class="n">7</span>Amacınız</h2>
+  <div class="cips" data-k="amac" data-cok="1"></div>
+</section>
+
+<section class="blok">
+  <h2><span class="n">8</span>Site ve kat</h2>
+  <h3>Site içinde mi olsun?</h3>
+  <div class="cips" data-k="site"></div>
+  <h3>Kat tercihi</h3>
+  <div class="cips" data-k="kat" data-cok="1"></div>
+  <h3>Bina yaşı</h3>
+  <div class="cips" data-k="yas"></div>
+  <h3>Büyüklük (isterseniz)</h3>
+  <input type="number" id="m2" inputmode="numeric" min="30" max="1000" placeholder="En az kaç m²? (ör. 120)">
+</section>
+
+<section class="blok">
+  <h2><span class="n">9</span>Olmazsa olmazlarınız</h2>
+  <p class="y">Sizin için şart olanları seçin.</p>
+  <div class="cips" data-k="istek" data-cok="1"></div>
+</section>
+
+<section class="blok">
+  <h2><span class="n">10</span>Eklemek istedikleriniz</h2>
+  <textarea id="not" placeholder="Ör. okula yakın olsun, işyerim Kızılay'da, evcil hayvanım var…"></textarea>
+  <input type="text" id="ad" placeholder="Adınız Soyadınız (isterseniz)" autocomplete="name">
+</section>
+
+<details class="blok"><summary>Gönderilecek mesajı gör</summary><div class="onizle" id="onizle"></div></details>
+<p class="gizli">Telefon numarası, kimlik ya da adres istenmez. Seçtikleriniz yalnızca "Gönder"e bastığınızda WhatsApp mesajı olarak bana gelir.</p>
+</main>
+
+<div class="alt-bar"><div class="ic">
+  <button class="gonder" id="gonder">💬 WhatsApp ile gönder</button>
+  <div class="durum" id="durum">Seçimlerinizi yapıp bu düğmeye basın.</div>
+</div></div>
+
+<script>
+// Seçenekler: arama listesi uygulamasındaki değerlerle birebir (uygulama gelen mesajı okuyup kartı doldurur)
+const SEC = {
+  oda: ['1+0 Stüdyo', '1+1', '2+1', '3+1', '4+1', '5+1 ve üzeri'],
+  tip: ['Normal daire', 'Dubleks', 'Bahçe katı', 'Bahçe dubleksi', 'Çatı dubleksi', 'Villa'],
+  butce: ['3 milyon altı', '3-4 milyon', '4-5 milyon', '5-6 milyon', '6-8 milyon', '8-12 milyon', '12 milyon üzeri'],
+  odeme: ['Peşin', 'Banka kredisi', 'Peşinat + taksit', 'Takas (ev / araç)', 'Tasarruf finansman'],
+  kredi: ['Evet, şart', 'Gerekmez', 'Bilmiyorum'],
+  durum: ['Hemen oturulabilir (bitmiş)', 'Bitmek üzere', 'Projeden (inşaat sürüyor)', 'Lansmandan (yeni başlayacak)', 'Fark etmez'],
+  ay: ['3 ay içinde', '6 ay içinde', '9 ay içinde', '12 ay içinde'],
+  zaman: ['Hemen', '1-3 ay içinde', '3-6 ay içinde', '6-12 ay içinde', 'Şimdilik araştırıyorum'],
+  amac: ['Oturmak için', 'Yatırım için'],
+  site: ['Site içinde olmalı', 'Olsa iyi olur', 'Fark etmez'],
+  kat: ['Ara kat', 'Giriş kat olmasın', 'Yüksek kat', 'Bahçe katı olabilir', 'Fark etmez'],
+  yas: ['Sıfır bina', '0-5 yıl', '5-10 yıl', '10 yıldan eski olabilir', 'Fark etmez'],
+  istek: ['Asansör', 'Kapalı otopark', 'Otopark', 'Balkon', 'Ebeveyn banyosu', 'Güney cephe', 'Manzara', 'Güvenlik', 'Havuz',
+          'Spor salonu', 'Çocuk parkı', 'Yerden ısıtma', 'Metroya yakın', 'Okula yakın', 'Hastaneye yakın', 'AVM\'ye yakın']
+};
+const BOLGE = [
+  ['Batı', ['Çayyolu', 'Ümitköy', 'Yaşamkent', 'Konutkent', 'Beysukent', 'Bağlıca', 'Eryaman', 'Etimesgut', 'Elvankent', 'Yapracık']],
+  ['Güney', ['İncek', 'Alacaatlı', 'Beytepe', 'Bilkent', 'Oran', 'Dikmen', 'Gölbaşı', 'Turan Güneş', 'Mutlukent', 'Kızılcaşar']],
+  ['Merkez', ['Çankaya', 'Çukurambar', 'Söğütözü', 'Balgat', 'Bahçelievler', 'Ayrancı', 'Kavaklıdere', 'Gaziosmanpaşa', 'Kızılay', 'Birlik']],
+  ['Kuzey', ['Yenimahalle', 'Batıkent', 'Keçiören', 'Etlik', 'Pursaklar', 'Esenboğa', 'Aşağıyurtçu', 'Mamak']],
+  ['', ['Fark etmez']]];
+const MUTFAKLI = ['2+1', '3+1'], MUTFAK = ['Amerikan mutfak', 'Kapalı mutfak', 'Fark etmez'];
+const S = {oda: [], tip: [], butce: [], odeme: [], kredi: [], durum: [], ay: [], zaman: [], amac: [], site: [], kat: [], yas: [], istek: [], bolge: [], mutfak: {}};
+const $ = s => document.querySelector(s);
+const esc = t => String(t).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
+// Kutay'ın WhatsApp numarası (bağlantıda ?n=90… verilirse o kullanılır)
+const NO = (() => { const n = (new URLSearchParams(location.search).get('n') || '').replace(/\D/g, ''); return /^90\d{10}$/.test(n) ? n : '905443201030'; })();
+
+function cipler(el, k, liste){
+  el.innerHTML = liste.map(v => `<button type="button" data-v="${esc(v)}">${esc(v)}</button>`).join('');
+  el.querySelectorAll('button').forEach(b => b.onclick = () => sec(k, b.dataset.v, el.dataset.cok || k === 'bolge'));
+}
+// "Fark etmez" diğerleriyle birlikte seçilmez
+function sec(k, v, cok){
+  let a = S[k];
+  if (!cok) a = a[0] === v ? [] : [v];
+  else if (a.includes(v)) a = a.filter(x => x !== v);
+  else a = v === 'Fark etmez' ? [v] : a.filter(x => x !== 'Fark etmez').concat(v);
+  S[k] = a; ciz();
+}
+function ciz(){
+  document.querySelectorAll('.cips[data-k]').forEach(el => { const k = el.dataset.k;
+    el.querySelectorAll('button').forEach(b => b.classList.toggle('on', (S[k] || []).includes(b.dataset.v))); });
+  // mutfak: yalnız 2+1 / 3+1 seçiliyse
+  const mk = S.oda.filter(x => MUTFAKLI.includes(x));
+  $('#mutfak').hidden = !mk.length;
+  $('#mutfakSec').innerHTML = mk.map(o => `<div style="margin:4px 0 8px"><b style="font-size:14px">${o}</b> <div class="cips" style="margin-top:4px">${MUTFAK.map(m =>
+    `<button type="button" data-o="${o}" data-m="${m}" class="${S.mutfak[o] === m ? 'on' : ''}">${m}</button>`).join('')}</div></div>`).join('');
+  $('#mutfakSec').querySelectorAll('button').forEach(b => b.onclick = () => { const o = b.dataset.o;
+    S.mutfak[o] = S.mutfak[o] === b.dataset.m ? '' : b.dataset.m; ciz(); });
+  $('#ay').hidden = !S.durum.includes('Bitmek üzere');
+  if ($('#ay').hidden) S.ay = [];
+  $('#onizle').textContent = metin();
+}
+
+// Uygulamanın okuyacağı mesaj: her satır "simge Başlık: değer"
+function metin(){
+  const oda = S.oda.map(o => { const m = S.mutfak[o]; return m && m !== 'Fark etmez' ? o + ' (' + m + ')' : o; });
+  const bolge = S.bolge.slice(); const bd = $('#bolgeDiger').value.trim(); if (bd) bolge.push(bd);
+  const durum = S.durum.map(d => d === 'Bitmek üzere' && S.ay.length ? d + ' (' + S.ay[0] + ')' : d);
+  const m2 = parseInt($('#m2').value, 10);
+  const not = $('#not').value.trim().replace(/\s*\n+\s*/g, ' / '), ad = $('#ad').value.trim();
+  const st = [
+    '📋 *EV ARAYIŞ FORMU*',
+    oda.length && '🏢 Oda sayısı: ' + oda.join(', '),
+    S.tip.length && '🏠 Ev tipi: ' + S.tip.join(', '),
+    bolge.length && '📍 Bölgeler: ' + bolge.join(', '),
+    S.butce.length && '💰 Bütçe: ' + S.butce[0],
+    S.odeme.length && '💳 Ödeme: ' + S.odeme.join(', '),
+    S.kredi.length && '🏦 Krediye uygun olmalı: ' + S.kredi[0],
+    durum.length && '🏗️ Daire durumu: ' + durum.join(', '),
+    S.zaman.length && '⏰ Ne zaman: ' + S.zaman[0],
+    S.amac.length && '🎯 Amaç: ' + S.amac.join(', '),
+    S.site.length && '🏘️ Site: ' + S.site[0],
+    S.kat.length && '⬆️ Kat: ' + S.kat.join(', '),
+    S.yas.length && '🧱 Bina yaşı: ' + S.yas[0],
+    m2 >= 30 && '📐 Büyüklük: En az ' + m2 + ' m²',
+    S.istek.length && '✅ Olmazsa olmaz: ' + S.istek.join(' · '),
+    not && '📝 Not: ' + not,
+    ad && '👤 Ad: ' + ad];
+  return st.filter(x => x).join('\n');
+}
+
+cipler(document.querySelector('[data-k=oda]'), 'oda', SEC.oda);
+['tip', 'butce', 'odeme', 'kredi', 'durum', 'ay', 'zaman', 'amac', 'site', 'kat', 'yas', 'istek'].forEach(k => cipler(document.querySelector(`[data-k=${k}]`), k, SEC[k]));
+$('#bolgeler').innerHTML = BOLGE.map(([g, l], i) => `${g ? `<div class="bolgegrup">${g}</div>` : '<div style="height:10px"></div>'}<div class="cips" data-k="bolge" id="bg${i}"></div>`).join('');
+BOLGE.forEach(([g, l], i) => cipler($('#bg' + i), 'bolge', l));
+['#bolgeDiger', '#m2', '#not', '#ad'].forEach(s => $(s).addEventListener('input', ciz));
+ciz();
+
+$('#gonder').onclick = () => {
+  const eksik = [!S.oda.length && 'oda sayısı', !(S.bolge.length || $('#bolgeDiger').value.trim()) && 'bölge', !S.butce.length && 'bütçe'].filter(x => x);
+  const d = $('#durum');
+  if (eksik.length && !$('#gonder').dataset.uyarildi) {
+    $('#gonder').dataset.uyarildi = '1';
+    d.className = 'durum uyari'; d.textContent = 'Henüz seçilmedi: ' + eksik.join(', ') + '. Yine de göndermek için tekrar basın.';
+    return;
+  }
+  d.className = 'durum'; d.textContent = 'WhatsApp açılıyor… Açılınca "Gönder"e basmanız yeterli.';
+  location.href = 'https://wa.me/' + NO + '?text=' + encodeURIComponent(metin());
+};
+</script>
+</body>
+</html>
