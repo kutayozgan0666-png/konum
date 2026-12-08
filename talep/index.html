@@ -56,7 +56,7 @@ details summary{cursor:pointer;color:#7a1f2b;font-weight:600;font-size:14px}
   <p class="y">Birden çok seçebilirsiniz.</p>
   <div class="cips" data-k="oda" data-cok="1"></div>
   <div class="alt" id="mutfak" hidden>
-    <div class="e">Mutfak nasıl olsun?</div>
+    <div class="e">Mutfak nasıl olsun? İkisi de olur diyorsanız ikisini seçin.</div>
     <div id="mutfakSec"></div>
   </div>
 </section>
@@ -187,9 +187,10 @@ function ciz(){
   const mk = S.oda.filter(x => MUTFAKLI.includes(x));
   $('#mutfak').hidden = !mk.length;
   $('#mutfakSec').innerHTML = mk.map(o => `<div style="margin:4px 0 8px"><b style="font-size:14px">${o}</b> <div class="cips" style="margin-top:4px">${MUTFAK.map(m =>
-    `<button type="button" data-o="${o}" data-m="${m}" class="${S.mutfak[o] === m ? 'on' : ''}">${m}</button>`).join('')}</div></div>`).join('');
-  $('#mutfakSec').querySelectorAll('button').forEach(b => b.onclick = () => { const o = b.dataset.o;
-    S.mutfak[o] = S.mutfak[o] === b.dataset.m ? '' : b.dataset.m; ciz(); });
+    `<button type="button" data-o="${o}" data-m="${m}" class="${(S.mutfak[o] || []).includes(m) ? 'on' : ''}">${m}</button>`).join('')}</div></div>`).join('');
+  // Amerikan + Kapalı birlikte seçilebilir; "Fark etmez" tek başına
+  $('#mutfakSec').querySelectorAll('button').forEach(b => b.onclick = () => { const o = b.dataset.o, m = b.dataset.m, a = S.mutfak[o] || [];
+    S.mutfak[o] = a.includes(m) ? a.filter(x => x !== m) : m === 'Fark etmez' ? [m] : a.filter(x => x !== 'Fark etmez').concat(m); ciz(); });
   $('#ay').hidden = !S.durum.includes('Bitmek üzere');
   if ($('#ay').hidden) S.ay = [];
   $('#onizle').textContent = metin();
@@ -197,7 +198,7 @@ function ciz(){
 
 // Uygulamanın okuyacağı mesaj: her satır "simge Başlık: değer"
 function metin(){
-  const oda = S.oda.map(o => { const m = S.mutfak[o]; return m && m !== 'Fark etmez' ? o + ' (' + m + ')' : o; });
+  const oda = S.oda.map(o => { const m = (S.mutfak[o] || []).filter(x => x !== 'Fark etmez'); return m.length ? o + ' (' + m.join(' / ') + ')' : o; });
   const bolge = S.bolge.slice(); const bd = $('#bolgeDiger').value.trim(); if (bd) bolge.push(bd);
   const durum = S.durum.map(d => d === 'Bitmek üzere' && S.ay.length ? d + ' (' + S.ay[0] + ')' : d);
   const m2 = parseInt($('#m2').value, 10);
